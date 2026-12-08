@@ -1,0 +1,45 @@
+ip: mil1553
+contract: { aw: 8, dw: 32 }
+base: 0x10037000
+size: 0x100
+regs:
+  - name: ctrl
+    offset: 0x00
+    desc: Control ([0] enable, [1] bus_b_sel, [2] irq_en)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 1 }]
+  - name: cmd_word
+    offset: 0x04
+    desc: 16-bit 1553 command ({rt[15:11], tr[10], sa[9:5], wc[4:0]})
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: tx_wdata
+    offset: 0x08
+    desc: 16-bit data word to transfer
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: xfer_go
+    offset: 0x0C
+    desc: Write 1 to execute BC/RT transfer on active bus
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: tx_frame20
+    offset: 0x10
+    desc: 20-bit framed data word ({sync3, data16, odd_par})
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: rx_wdata
+    offset: 0x14
+    desc: Subaddress readback 16-bit word
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: sts
+    offset: 0x18
+    desc: Status ([0] done, [1] parity_ok, [2] bus_b_active, [15:8] xfer_cnt)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: arch_id
+    offset: 0xF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0xF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0xFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]

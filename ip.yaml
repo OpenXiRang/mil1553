@@ -1,0 +1,57 @@
+name: mil1553
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: mil1553-xirang-bsv
+  display_name: MIL-STD-1553B Avionics Bus Controller
+  summary: MIL-STD-1553B BC/RT/BM controller with 20-bit Manchester frame odd parity, subaddress bank, and dual Bus A/B failover.
+  category: connectivity
+  subcategories:
+  - mil1553
+  - aerospace
+  ip_family: mil1553
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  subaddrs:
+    type: int
+    default: 8
+    range: [4, 16]
+features:
+  dualBus:
+    type: bool
+    default: true
+    desc: Enable redundant Bus A / Bus B selection
+test:
+  unused:
+  - xfer_go_wr
+  - xfer_go_wr_val
+  extra:
+  - subaddrs: 4
+    dualBus: false
+  - subaddrs: 16
+    dualBus: true
+emit:
+- kind: bsv
+  package: Mil1553
+  module: mkMil1553
+  config_type: Mil1553Cfg
+  interface: Mil1553Ifc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
