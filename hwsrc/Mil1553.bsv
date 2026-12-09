@@ -4,6 +4,7 @@ import Vector::*;
 import ConfigReg::*;
 import RegIf::*;
 import Mil1553Regs::*;
+import MilFrame::*;
 
 typedef struct {
   Bool dualBus;
@@ -48,19 +49,17 @@ module mkMil1553#(Mil1553Cfg cfg)(Mil1553Ifc#(aw, dw, subaddrs))
       Bit#(5) sa   = cmd[9:5];
       if (tr == 1'b0) begin
         Bit#(16) d = r.tx_wdata[15:0];
-        Bit#(1) oddP = ~(^(d));
-        Bit#(20) f = { 3'b001, d, oddP };
+        Bit#(20) f = milPackWord(False, d);
         frmR <= f;
         for (Integer i = 0; i < nSa; i = i + 1)
           if (sa == fromInteger(i)) rtBank[i] <= d;
         rxR    <= d;
-        parOkR <= (^(f[16:0]) == 1'b1);
+        parOkR <= milCheckWord(f);
       end else begin
         Bit#(16) rv = 0;
         for (Integer i = 0; i < nSa; i = i + 1)
           if (sa == fromInteger(i)) rv = rtBank[i];
-        Bit#(1) oddP = ~(^(rv));
-        frmR   <= { 3'b110, rv, oddP };
+        frmR   <= milPackWord(True, rv);
         rxR    <= rv;
         parOkR <= True;
       end

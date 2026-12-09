@@ -1,0 +1,15 @@
+package MilFrame(
+  milPackWord,
+  milCheckWord
+) where
+
+milOddParity :: Bit 16 -> Bit 1
+milOddParity d = invert (reduceXor d)
+
+milPackWord :: Bool -> Bit 16 -> Bit 20
+milPackWord isRtSync d =
+  let sync :: Bit 3 = if isRtSync then 0b110 else 0b001
+  in sync ++ d ++ milOddParity d
+
+milCheckWord :: Bit 20 -> Bool
+milCheckWord f = reduceXor f[16:0] == 1

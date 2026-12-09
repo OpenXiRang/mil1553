@@ -2,7 +2,9 @@ name: mil1553
 version: 0.1.0
 spec: '0.3'
 kind: ip
-lang: bsv
+lang:
+- bsv
+- bh
 identity:
   slug: mil1553-xirang-bsv
   display_name: MIL-STD-1553B Avionics Bus Controller
